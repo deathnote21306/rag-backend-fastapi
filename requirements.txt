@@ -1,0 +1,7 @@
+langchain
+langchain-community
+pypdf
+pymupdf
+sentence-transformers
+faiss-cpu
+chromadb
