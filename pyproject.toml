@@ -1,9 +1,19 @@
 [project]
 name = "ai-chatbot"
 version = "0.1.0"
-description = "Add your description here"
+description = "RAG chatbot over user-provided PDFs"
 readme = "README.md"
-requires-python = ">=3.13"
+requires-python = ">=3.10"
 dependencies = [
-    "ipykernel>=7.1.0",
+    "faiss-cpu",
+    "fastapi",
+    "langchain",
+    "langchain-community",
+    "langchain-groq",
+    "pymupdf",
+    "pypdf",
+    "python-dotenv",
+    "python-multipart",
+    "sentence-transformers",
+    "uvicorn",
 ]

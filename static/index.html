@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PDF RAG Chat</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <main class="container">
+      <h1>PDF RAG Chat</h1>
+      <p class="subtitle">Upload a PDF, index it, and ask questions using your own API key.</p>
+
+      <section class="card">
+        <h2>1) API Key</h2>
+        <label for="apiKey">Groq API key</label>
+        <div class="row">
+          <input id="apiKey" type="password" placeholder="gsk_..." autocomplete="off" />
+          <button id="clearKeyBtn" type="button" class="secondary">Clear key</button>
+        </div>
+        <label class="checkbox">
+          <input id="rememberKey" type="checkbox" />
+          Remember key in this browser (less secure)
+        </label>
+        <p class="note">Key is sent only with chat requests. It is never written to server files.</p>
+      </section>
+
+      <section class="card">
+        <h2>2) Upload PDF</h2>
+        <div class="row mobile-stack">
+          <input id="pdfFile" type="file" accept="application/pdf,.pdf" />
+          <button id="uploadBtn" type="button">Upload & Index</button>
+        </div>
+        <p id="uploadStatus" class="status">No file uploaded.</p>
+      </section>
+
+      <section class="card">
+        <div class="chat-header">
+          <h2>3) Chat</h2>
+          <button id="resetBtn" type="button" class="secondary">Reset / New document</button>
+        </div>
+        <div id="chatHistory" class="chat-history" aria-live="polite"></div>
+        <div class="row mobile-stack">
+          <input id="questionInput" type="text" placeholder="Ask a question about your PDF" />
+          <button id="sendBtn" type="button">Send</button>
+        </div>
+        <p id="chatStatus" class="status">Upload and index a PDF to start chatting.</p>
+      </section>
+    </main>
+
+    <script src="/static/app.js" defer></script>
+  </body>
+</html>

@@ -13,3 +13,6 @@ wheels/
 
 .env
 .env.*
+
+# Runtime/session data
+vector_store/sessions/
