@@ -34,6 +34,23 @@ uvicorn app:app --reload
 
 Open: [http://localhost:8000](http://localhost:8000)
 
+## GitHub Pages (UI)
+
+This repo now includes a GitHub Pages workflow that publishes the UI from `/docs`.
+
+After you push to `main`:
+
+1. In your GitHub repo, go to **Settings -> Pages**.
+2. Set **Build and deployment** source to **GitHub Actions**.
+3. Wait for the **Deploy UI to GitHub Pages** workflow to finish.
+4. Your UI will be available at:
+   - `https://<your-github-username>.github.io/<repo-name>/`
+
+Important:
+- GitHub Pages hosts only the frontend UI.
+- You still need a running backend API URL (FastAPI app), and the Pages UI has a `Backend URL` input for that.
+- Your backend must allow your Pages origin in `CORS_ORIGINS`.
+
 ## How To Use
 
 1. Enter API key in the UI (`gsk_...`).
@@ -72,6 +89,8 @@ See `.env.example`:
 - `src/rag/search.py` - retrieval + LLM response
 - `src/rag/embeddings.py` - chunking/embedding generation
 - `static/` - minimal frontend UI
+- `docs/` - GitHub Pages UI build
+- `.github/workflows/deploy-pages.yml` - Pages deployment workflow
 
 ## Troubleshooting
 
